@@ -40,7 +40,7 @@ test.serial("wrapper forwards environment params and delegates to core", async (
   const [callArg] = args;
   const { context, plugins: receivedPlugins } = callArg;
 
-  const [{ args: resolveConfigArgs }] = td.explain(core.resolveConfig).calls.slice(-1);
+  const [{ args: resolveConfigArgs }] = td.explain(core.resolveConfig).calls;
   const [, , configOptions] = resolveConfigArgs;
 
   t.deepEqual(receivedPlugins, plugins);
@@ -80,6 +80,7 @@ test.serial("wrapper computes dry-run policy upstream before calling core", asyn
   const { context } = callArg;
 
   t.false("skipRelease" in context);
+  t.true(context.options.dryRun);
   td.verify(logger.warn("This run was not triggered in a known CI environment, running in dry-run mode."));
 });
 
@@ -100,5 +101,5 @@ test.serial("`ci: false` from the configuration file disables the dry-run and pu
 
   t.is(td.explain(logger.warn).calls.length, 0);
   t.is(td.explain(core.default).calls.length, 1);
-  t.true(td.explain(core.resolveConfig).calls.length > 0);
+  t.is(td.explain(core.resolveConfig).calls.length, 1);
 });
