@@ -22,11 +22,6 @@ export default async (
   const envCiResult = resolveEnvCi({ env, cwd });
   const { isCi, branch, prBranch, isPr } = envCiResult;
   const ciBranch = isPr ? prBranch : branch;
-  const noCi = Boolean(cliOptions.noCi || cliOptions.ci === false);
-
-  const shouldAutoDryRun = !isCi && !cliOptions.dryRun && !noCi;
-  const effectiveCliOptions = shouldAutoDryRun ? { ...cliOptions, dryRun: true } : cliOptions;
-  const shouldSkipRelease = isCi && isPr && !noCi;
 
   const context = {
     cwd,
@@ -39,19 +34,24 @@ export default async (
   context.logger = getLogger(context);
 
   context.logger.log(`Running ${pkg.name} version ${pkg.version}`);
-  if (shouldAutoDryRun) {
-    context.logger.warn("This run was not triggered in a known CI environment, running in dry-run mode.");
-  }
 
-  if (shouldSkipRelease) {
+  const { options: resolvedOptions, plugins } = await resolveConfig(context, cliOptions, {
+    baseConfig: SEMANTIC_RELEASE_DEFAULT_CONFIG,
+    buildPlugins: true,
+  });
+
+  const noCi = Boolean(resolvedOptions.noCi);
+
+  if (isCi && isPr && !noCi) {
     context.logger.log("This run was triggered by a pull request and therefore a new version won't be published.");
     return false;
   }
 
-  const { options: resolvedOptions, plugins } = await resolveConfig(context, effectiveCliOptions, {
-    baseConfig: SEMANTIC_RELEASE_DEFAULT_CONFIG,
-    buildPlugins: true,
-  });
+  if (!isCi && !resolvedOptions.dryRun && !noCi) {
+    resolvedOptions.dryRun = true;
+    context.logger.warn("This run was not triggered in a known CI environment, running in dry-run mode.");
+  }
+
   context.options = resolvedOptions;
 
   const result = await semanticReleaseCore({ context, plugins, formatOutput: terminalOutput });
