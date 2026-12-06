@@ -72,12 +72,12 @@ The table below shows which commit message gets you which release type when `sem
 
 ### Automation with CI
 
-**semantic-release** is meant to be executed on the CI environment after every successful build on the release branch.
-This way no human is directly involved in the release process and the releases are guaranteed to be [unromantic and unsentimental](https://github.com/dominictarr/sentimental-versioning#readme).
+**semantic-release** is meant to be executed in the CI environment after every successful build on the release branch.
+This way no human is directly involved in the release process, and releases are guaranteed to be [unromantic and unsentimental](https://github.com/dominictarr/sentimental-versioning#readme).
 
 ### Triggering a release
 
-For each new commit added to one of the release branches (for example: `master`, `main`, `next`, `beta`), with `git push` or by merging a pull request or merging from another branch, a CI build is triggered and runs the `semantic-release` command to make a release if there are codebase changes since the last release that affect the package functionalities.
+Whenever a new commit is added to a release branch (for example, `master`, `main`, `next`, or `beta`), whether by pushing it or merging a pull request or another branch, CI triggers a build and runs `semantic-release`. A release is created when changes since the last release affect the package's functionality.
 
 **semantic-release** offers various ways to control the timing, the content and the audience of published releases.
 See example workflows in the following recipes:
@@ -88,7 +88,7 @@ See example workflows in the following recipes:
 
 ### Release steps
 
-After running the tests, the command `semantic-release` will execute the following steps:
+After your CI tests have passed, `semantic-release` performs the following release steps:
 
 | Step              | Description                                                                                                                     |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -152,7 +152,7 @@ In order to use **semantic-release** you need:
 
 ## Badge
 
-Let people know that your package is published using **semantic-release** and which [commit-convention](#commit-message-format) is followed by including this badge in your readme.
+Let people know that your package is published using **semantic-release** and which [commit convention](#commit-message-format) is followed by including this badge in your README.
 
 [![semantic-release: COMMIT-CONVENTION](https://img.shields.io/badge/semantic--release-COMMIT--CONVENTION-e10079?logo=semantic-release)](https://github.com/semantic-release/semantic-release)
 
