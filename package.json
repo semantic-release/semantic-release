@@ -55,7 +55,7 @@
     "git-log-parser": "1.2.1",
     "got": "16.2.0",
     "js-yaml": "5.6.0",
-    "lockfile-lint": "5.1.0",
+    "lockfile-lint": "5.1.1",
     "ls-engines": "0.10.1",
     "mockserver-client": "9.4.1",
     "npm-run-all2": "9.1.0",
