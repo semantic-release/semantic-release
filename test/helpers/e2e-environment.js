@@ -4,12 +4,12 @@ import { fileURLToPath } from "node:url";
 import { GenericContainer, Wait } from "testcontainers";
 import got from "got";
 import pRetry from "p-retry";
-import yaml from "js-yaml";
+import { load } from "js-yaml";
 import { mockServerClient } from "mockserver-client";
 import { gitShallowClone, initBareRepo } from "./git-utils.js";
 
 const helpersDir = dirname(fileURLToPath(import.meta.url));
-const composeConfig = yaml.load(readFileSync(join(helpersDir, "../../e2e.compose.yml"), "utf8"));
+const composeConfig = load(readFileSync(join(helpersDir, "../../e2e.compose.yml"), "utf8"));
 
 const GITBOX_IMAGE = composeConfig.services.gitbox.image;
 const NPM_REGISTRY_IMAGE = composeConfig.services["npm-registry"].image;
