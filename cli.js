@@ -9,7 +9,16 @@ const stringList = {
   coerce: (values) =>
     values.length === 1 && values[0].trim() === "false"
       ? []
-      : values.reduce((values, value) => values.concat(value.split(",").map((value) => value.trim())), []),
+      : values.reduce(
+          (values, value) =>
+            values.concat(
+              value
+                .split(",")
+                .map((value) => value.trim())
+                .filter(Boolean)
+            ),
+          []
+        ),
 };
 
 export default async () => {

@@ -202,6 +202,26 @@ test.serial('Pass empty Array to semantic-release API for list option set to "fa
   t.is(exitCode, 0);
 });
 
+test.serial("Ignore empty values in comma separated list options", async (t) => {
+  const argv = ["", "", "--plugins", "plugin1,", "plugin2, ,plugin3"];
+  const index = await td.replaceEsm("../index.js");
+  process.argv = argv;
+  const cli = (await import("../cli.js")).default;
+
+  const exitCode = await cli();
+
+  td.verify(
+    index.default({
+      plugins: ["plugin1", "plugin2", "plugin3"],
+      p: ["plugin1", "plugin2", "plugin3"],
+      _: [],
+      $0: "",
+    })
+  );
+
+  t.is(exitCode, 0);
+});
+
 test.serial("Do not set properties in option for which arg is not in command line", async (t) => {
   const run = stub().resolves(true);
   const argv = ["", "", "-b", "master"];
