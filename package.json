@@ -54,7 +54,7 @@
     "get-stream": "6.0.1",
     "git-log-parser": "1.2.1",
     "got": "16.3.2",
-    "js-yaml": "5.6.0",
+    "js-yaml": "5.6.1",
     "lockfile-lint": "5.1.1",
     "ls-engines": "0.10.1",
     "mockserver-client": "9.4.1",
