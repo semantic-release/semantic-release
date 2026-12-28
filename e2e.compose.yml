@@ -7,7 +7,7 @@ services:
       - "80"
 
   npm-registry:
-    image: verdaccio/verdaccio:6.11.3@sha256:8c9cd40d28ef134140f4f6c4cef2032ac58bd554cce56757048f81b72717c09c
+    image: verdaccio/verdaccio:6.11.6@sha256:c6b0554b572ab2a4a31c15858912cbe84dab5969f7613b96bd65ec038468fa93
     ports:
       - "4873"
     volumes:
