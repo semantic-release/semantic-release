@@ -23,7 +23,7 @@ See https://semantic-release.org/support/node-version/ for more details and solu
   process.exit(1);
 }
 
-execa("git", ["--version"])
+await execa("git", ["--version"])
   .then(({ stdout }) => {
     const gitVersion = findVersions(stdout, { loose: true })[0];
     if (lt(gitVersion, MIN_GIT_VERSION)) {
