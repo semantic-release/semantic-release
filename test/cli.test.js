@@ -202,6 +202,26 @@ test.serial('Pass empty Array to semantic-release API for list option set to "fa
   t.is(exitCode, 0);
 });
 
+test.serial("Pass add-channel plugins to semantic-release API", async (t) => {
+  const run = stub().resolves(true);
+  await td.replaceEsm("../index.js", null, run);
+  process.argv = ["", "", "--add-channel", "plugin1,plugin2", "plugin3"];
+  const cli = (await import("../cli.js")).default;
+
+  t.is(await cli(), 0);
+  t.deepEqual(run.firstCall.args[0].addChannel, ["plugin1", "plugin2", "plugin3"]);
+});
+
+test.serial('Disable add-channel plugins with "false"', async (t) => {
+  const run = stub().resolves(true);
+  await td.replaceEsm("../index.js", null, run);
+  process.argv = ["", "", "--add-channel", "false"];
+  const cli = (await import("../cli.js")).default;
+
+  t.is(await cli(), 0);
+  t.deepEqual(run.firstCall.args[0].addChannel, []);
+});
+
 test.serial("Do not set properties in option for which arg is not in command line", async (t) => {
   const run = stub().resolves(true);
   const argv = ["", "", "-b", "master"];
