@@ -289,3 +289,19 @@ test.serial("Hide sensitive environment variable values from the logs", async (t
   t.regex(t.context.errors, new RegExp(`Throw error: Exposing token ${escapeRegExp(SECRET_REPLACEMENT)}`));
   t.is(exitCode, 1);
 });
+
+test.serial("Hide the full value when one sensitive value is a prefix of another", async (t) => {
+  const env = { SHORT_TOKEN: "prefix-secret", LONG_TOKEN: "prefix-secret-with-suffix" };
+  const argv = ["", ""];
+  const index = await td.replaceEsm("../index.js");
+  td.when(index.default({ _: [], $0: "" })).thenReject(new Error(`Throw error: Exposing token ${env.LONG_TOKEN}`));
+  process.argv = argv;
+  process.env = { ...process.env, ...env };
+  const cli = (await import("../cli.js")).default;
+
+  const exitCode = await cli();
+
+  t.regex(t.context.errors, new RegExp(`Throw error: Exposing token ${escapeRegExp(SECRET_REPLACEMENT)}`));
+  t.notRegex(t.context.errors, /with-suffix/);
+  t.is(exitCode, 1);
+});
